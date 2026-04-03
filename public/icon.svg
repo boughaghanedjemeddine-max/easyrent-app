@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f1f3d;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#60a5fa;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="80" fill="url(#bg)" />
+
+  <!-- Car body -->
+  <g transform="translate(256,270)">
+    <!-- Car silhouette -->
+    <rect x="-130" y="-30" width="260" height="70" rx="20" fill="url(#accent)" />
+    <path d="M-90,-30 Q-70,-80 -30,-90 L30,-90 Q70,-80 90,-30 Z" fill="url(#accent)" />
+
+    <!-- Wheels -->
+    <circle cx="-80" cy="45" r="30" fill="#0f1f3d" stroke="#60a5fa" stroke-width="6" />
+    <circle cx="-80" cy="45" r="15" fill="#1e3a5f" />
+    <circle cx="80" cy="45" r="30" fill="#0f1f3d" stroke="#60a5fa" stroke-width="6" />
+    <circle cx="80" cy="45" r="15" fill="#1e3a5f" />
+
+    <!-- Windows -->
+    <rect x="-60" y="-75" width="55" height="40" rx="8" fill="#93c5fd" opacity="0.7" />
+    <rect x="5" y="-75" width="55" height="40" rx="8" fill="#93c5fd" opacity="0.7" />
+  </g>
+
+  <!-- Network/fleet dots -->
+  <circle cx="100" cy="130" r="10" fill="#60a5fa" opacity="0.8" />
+  <circle cx="256" cy="100" r="10" fill="#60a5fa" opacity="0.8" />
+  <circle cx="412" cy="130" r="10" fill="#60a5fa" opacity="0.8" />
+  <line x1="100" y1="130" x2="256" y2="100" stroke="#60a5fa" stroke-width="2" opacity="0.5" />
+  <line x1="256" y1="100" x2="412" y2="130" stroke="#60a5fa" stroke-width="2" opacity="0.5" />
+  <line x1="100" y1="130" x2="412" y2="130" stroke="#60a5fa" stroke-width="2" opacity="0.3" />
+
+  <!-- Text: FF -->
+  <text x="256" y="430" font-family="Arial Black, sans-serif" font-size="64" font-weight="900"
+        fill="#ffffff" text-anchor="middle" letter-spacing="4">FF</text>
+</svg>

@@ -1,0 +1,85 @@
+appId: com.throne.easyrent
+productName: EasyRent
+copyright: Copyright © 2026 THRONE. All rights reserved.
+
+# Which files to include in the build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - public/icon.png
+
+# Output directory for installers
+directories:
+  output: release-build
+  buildResources: build
+
+# Common assets
+icon: build/icons/icon
+
+# Auto-update disabled until a distribution channel is configured
+publish: null
+
+# ─── macOS ───────────────────────────────────────────────────────────────────
+mac:
+  icon: build/icons/icon.icns
+  category: public.app-category.business
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  hardenedRuntime: true
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  gatekeeperAssess: false
+
+dmg:
+  title: EasyRent by THRONE
+  window:
+    width: 600
+    height: 400
+  contents:
+    - x: 140
+      y: 200
+    - x: 460
+      y: 200
+      type: link
+      path: /Applications
+
+# ─── Windows ─────────────────────────────────────────────────────────────────
+win:
+  icon: build/icons/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  license: build/license.txt
+  installerLanguages:
+    - ar
+    - en_US
+  language: 1025
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: EasyRent
+  include: build/installer.nsh
+  artifactName: EasyRent-Setup-${version}.${ext}
+
+portable:
+  artifactName: EasyRent-Portable-${version}.${ext}
+
+# ─── Linux ───────────────────────────────────────────────────────────────────
+linux:
+  icon: build/icons/512.png
+  category: Office
+  target:
+    - AppImage

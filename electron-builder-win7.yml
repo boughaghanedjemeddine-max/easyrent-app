@@ -1,0 +1,41 @@
+# ─── FleetFlow Pro — Windows 7 Compatible Build ─────────────────────────────
+# Uses Electron 22 (last version supporting Windows 7/8/8.1)
+# Chromium 108 — no crossorigin/file:// issues
+
+extends: electron-builder.yml
+
+# Force Electron 22.3.27 (last stable Electron 22 release)
+electronVersion: 22.3.27
+
+directories:
+  output: release-build-win7
+
+win:
+  icon: build/icons/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  license: build/license.txt
+  installerLanguages:
+    - ar
+    - en_US
+  language: 1025
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: FleetFlow Pro
+  include: build/installer.nsh
+  artifactName: FleetFlow-Pro-Win7-Setup-${version}.${ext}
+
+portable:
+  artifactName: FleetFlow-Pro-Win7-Portable-${version}.${ext}

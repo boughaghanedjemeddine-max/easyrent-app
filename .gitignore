@@ -1,0 +1,64 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules/
+
+# Build outputs — Vite renderer
+dist/
+dist-ssr/
+*.local
+
+# Build outputs — Electron
+dist-electron/
+
+# Build outputs — Demo SPA (deployed separately)
+dist-demo/
+
+# Build outputs — Electron installers & packaged apps
+release/
+release-build/
+release-build-win7/
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+# Installer artifacts
+*.exe
+*.blockmap
+*.dmg
+*.AppImage
+*.snap
+*.deb
+*.rpm
+*.zip
+*.tar.gz
+
+# Keys / secrets
+*.csv
+.env
+.env.*
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+Thumbs.db
+desktop.ini
